@@ -2,34 +2,45 @@
 
 Last updated: 2026-12-08
 
-## What exists
-- A responsive, Uzbek-language front-end prototype in `index.html`.
-- Dashboard, delivery history, demo contract cards, demo document/receipt views, filters and CSV export.
-- The current prototype stores user-entered demo records in the browser's local storage.
+## Repository state
+Development is on `agromonitor-redesign` and proposed through draft PR #1. The existing Agrouz README source and `agroindex.html` remain unchanged.
 
-## What does not exist yet
-- Production backend or database connection.
-- Real farmer identity verification or farm-membership verification.
-- Integration with Agroportal, government registries, cotton/wheat receiving facilities, weighing systems, OneID, or any other external service.
-- Official electronic receipts or legally valid documents.
-- Production hosting, monitoring, backups, or security review.
+## Front end
+- Responsive Uzbek-language pilot UI in `index.html`.
+- Dashboard, delivery history, filters, illustrative contracts/receipts, CSV export.
+- Demo entries use browser localStorage only; all starter figures and sample transactions are synthetic.
 
-## Data integrity rule
-Every sample figure and sample transaction in the prototype is illustrative only. Do not use it to make financial, contractual, or government-reporting decisions. Never describe demo receipts as official documents.
+## API starter implemented
+- Express server with security headers, CORS allowlist, request size limit, and rate limiting.
+- Optional PostgreSQL connection pool.
+- JWT verification middleware (HS256, fixed issuer, expiry validation).
+- Read-only endpoints for profile, farms, contracts, and delivery history.
+- Server-side farm membership checks and parameterized SQL.
+- Health endpoint reports database configuration/connectivity.
+- GitHub Actions syntax check for backend changes.
 
-## Next delivery milestones
-1. Confirm the pilot's legal entity/operator and obtain written permission for each data source.
-2. Agree on the source of truth, field definitions, update frequency, and correction process with each receiving facility.
-3. Select hosting and a database region after reviewing Uzbekistan's applicable personal-data requirements.
-4. Implement authentication and authorization only after choosing an approved identity-verification process.
-5. Build and test a minimal backend against synthetic data.
-6. Conduct security, privacy, and user-acceptance testing with a small pilot group.
-7. Enable real integrations only after signed agreements, credentials, and technical documentation are provided.
+## Not yet production-ready
+- No production database or hosting has been provisioned.
+- No migration has been run and no real user/farm records exist.
+- No trusted OTP/identity service issues tokens yet.
+- No live government, Agroportal, receiving-point/weighing-system, OneID, or other external integration.
+- No real farmer data or official receipts are connected.
+- No end-to-end, penetration, privacy, or user-acceptance testing has been completed.
 
-## Safe development constraints
-- Never request or store a farmer's OneID, bank, or government-service password.
-- Keep secrets in deployment environment variables; never commit API keys or service credentials.
-- Enforce role-based access and record access to personal and farm data.
-- Keep an auditable history of changes to deliveries and contracts.
-- Display source and last-updated time for imported data.
+## Next milestones
+1. Select hosting/database after privacy and data-location review.
+2. Obtain written authorization and API specifications for each external data source.
+3. Select and configure a trusted OTP/identity provider; establish JWT signing and rotation.
+4. Run reviewed database migrations in a non-production environment.
+5. Add automated tests and synthetic seed data.
+6. Connect the frontend to the API only after staging is available.
+7. Complete security/privacy review and a controlled pilot.
+8. Deploy production after backups, monitoring, and incident response are in place.
+
+## Safety constraints
+- Never ask farmers for OneID, banking, or government-service passwords.
+- Never commit API keys, JWT secrets, or database credentials.
+- Verify farm membership server-side for every farm-scoped action.
+- Preserve an audit trail for corrections to verified delivery data.
+- Display source and last update time for imported information.
 - Do not scrape systems or bypass access controls.
