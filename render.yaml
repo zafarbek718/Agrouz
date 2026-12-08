@@ -1,8 +1,9 @@
-# Render Blueprint for the AgroMonitor API pilot.
-# Deploys the API only; no database or identity provider is provisioned.
+# AgroMonitor Render Blueprint.
+# Reuses the existing Frankfurt API and PostgreSQL resources.
+# DATABASE_URL is injected by Render over the private network; no credentials are committed.
 services:
   - type: web
-    name: agromonitor-api
+    name: agromonitor-api-fw8w
     runtime: node
     plan: free
     region: frankfurt
@@ -14,3 +15,14 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agromonitor-db
+          property: connectionString
+
+databases:
+  - name: agromonitor-db
+    plan: free
+    region: frankfurt
+    databaseName: agromonitor_db
+    user: agromonitor_db_user
