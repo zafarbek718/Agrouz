@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d2d">
+<meta name="description" content="AgroMonitor — fermer xo‘jaliklari uchun hosil topshirish hisobi va raqamli nazorat platformasi.">
+<title>AgroMonitor — Fermer uchun raqamli nazorat</title>
+<style>
+:root{--green:#174b36;--green2:#216448;--mint:#eaf4ee;--gold:#d9a441;--ink:#17251e;--muted:#718078;--line:#e4ebe6;--bg:#f5f8f5;--white:#fff;--red:#b94a48;--shadow:0 12px 32px rgba(22,59,41,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--green);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brandmark{width:42px;height:42px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:23px}.brand strong{display:block;font-size:18px;letter-spacing:.2px}.brand small{color:#c5d9cc;font-size:11px}.nav-label{color:#a8c5b4;font-size:10px;letter-spacing:1.4px;padding:0 12px;margin:8px 0}.nav{display:grid;gap:6px}.nav button{border:0;color:#d8e7dd;background:transparent;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button.active,.nav button:hover{background:#ffffff1c;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebar-foot{margin-top:auto;border-top:1px solid #ffffff24;padding:18px 8px 0;color:#c4d8cb;font-size:11px;line-height:1.6}.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-right{display:flex;align-items:center;gap:15px}.demo-pill{font-size:11px;background:#fff4d9;color:#8b651d;padding:7px 10px;border-radius:20px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800}.content{max-width:1320px;margin:auto;padding:30px 34px 60px}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{font-size:11px;color:var(--green2);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.pagehead h1{font-size:27px;margin:7px 0 5px;letter-spacing:-.7px}.sub{font-size:13px;color:var(--muted);margin:0}.btn{border:0;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:8px}.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}.btn-light{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-gold{background:#fff3d8;color:#805b15}.notice{background:#fff9e9;border:1px solid #f1dfb7;border-radius:12px;padding:12px 15px;color:#76571e;font-size:12px;line-height:1.5;margin-bottom:20px}.notice b{display:block;margin-bottom:2px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:33px;height:33px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:16px}.stat strong{display:block;font-size:24px;margin:13px 0 4px;letter-spacing:-.7px}.stat small{color:var(--muted);font-size:10px}.grid-main{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}.panel{padding:19px;margin-bottom:16px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.panel h2{font-size:15px;margin:0}.panel-head span{font-size:11px;color:var(--muted)}.chart{height:190px;display:flex;align-items:end;gap:12px;padding:8px 8px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#edf2ee 47px)}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(36px,75%);background:linear-gradient(180deg,#6cae84,#216448);border-radius:7px 7px 2px 2px;min-height:5px}.bar-label{font-size:10px;color:var(--muted);padding-bottom:8px}.legend{display:flex;gap:16px;margin-top:13px;font-size:10px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green2);margin-right:5px}.activity{display:grid;gap:0}.activity-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1ee;font-size:12px}.activity-row:last-child{border:0}.activity-row b{display:block;font-size:12px;margin-bottom:4px}.activity-row small{color:var(--muted);font-size:10px}.qty{text-align:right;font-weight:800;white-space:nowrap}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:750}.status.ok{background:#e7f5eb;color:#277044}.status.wait{background:#fff3d8;color:#8a661e}.status.info{background:#eaf1fb;color:#456b9b}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;text-align:left;color:var(--ink)}.quick button:hover{border-color:#9bbca7;background:#f8fbf8}.quick b{display:block;font-size:12px;margin:7px 0 3px}.quick small{color:var(--muted);font-size:10px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;color:var(--muted);font-size:10px;font-weight:700;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}td{font-size:11px;padding:13px 9px;border-bottom:1px solid #edf1ee;white-space:nowrap}td b{font-size:11px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.field{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 12px;font-size:12px;color:var(--ink);min-width:150px}.field:focus{outline:2px solid #c8dfd0;border-color:#8eb49b}.empty{padding:32px;text-align:center;color:var(--muted);font-size:12px}.contract-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.contract{border:1px solid var(--line);border-radius:13px;padding:17px}.contract-top{display:flex;justify-content:space-between;align-items:center}.contract h3{font-size:14px;margin:10px 0 4px}.contract p{font-size:11px;color:var(--muted);margin:0}.progress{height:8px;background:#edf2ee;border-radius:20px;overflow:hidden;margin:15px 0 8px}.progress i{display:block;height:100%;background:var(--green2);border-radius:20px}.contract-foot{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.doc{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ee}.doc-icon{width:38px;height:42px;border-radius:9px;background:#edf5ef;display:grid;place-items:center}.doc b{display:block;font-size:12px}.doc small{color:var(--muted);font-size:10px}.doc button{margin-left:auto}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.settings-grid .panel p{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none!important}.modal-back{position:fixed;inset:0;background:#10251ccc;z-index:20;display:grid;place-items:center;padding:16px}.modal{width:min(520px,100%);background:#fff;border-radius:17px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:18px;margin:0}.xbtn{border:0;background:#f0f4f1;border-radius:8px;width:32px;height:32px;font-size:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-group{display:grid;gap:6px}.form-group.full{grid-column:1/-1}.form-group label{font-size:11px;font-weight:750;color:#53645a}.form-group input,.form-group select,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font-size:12px;background:#fff}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.receipt{border:1px dashed #a8b9ad;border-radius:12px;padding:18px}.receipt h3{text-align:center;color:var(--green);margin:0 0 5px}.receipt .muted{text-align:center;color:var(--muted);font-size:10px;margin-bottom:18px}.receipt-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf1ee;padding:9px 0;font-size:11px}.receipt-line b{text-align:right}.receipt-foot{font-size:10px;color:var(--muted);margin-top:15px;line-height:1.5}.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.2s;box-shadow:20px 0 50px #0003}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex;border:0;background:#eef4ef;border-radius:9px;padding:8px 10px;margin-right:10px}.topbar{padding:0 18px}.content{padding:24px 18px 45px}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{height:62px}.content{padding:20px 13px 38px}.pagehead{align-items:flex-start}.pagehead h1{font-size:23px}.pagehead .btn{padding:10px;font-size:0}.pagehead .btn span{font-size:16px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:20px}.stat-icon{width:29px;height:29px}.panel{padding:14px}.contract-grid,.settings-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.demo-pill{font-size:9px}.crumb{font-size:11px}.top-right{gap:8px}}
+@media print{body{background:#fff}.sidebar,.topbar,.content,.modal-head,.form-actions{display:none!important}.modal-back{position:static;background:#fff;padding:0}.modal{box-shadow:none;width:100%;max-height:none}.receipt{border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">🌱</div><div><strong>AgroMonitor</strong><small>Fermer uchun raqamli nazorat</small></div></div>
+ <div><div class="nav-label">ASOSIY</div><nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Boshqaruv paneli</button>
+  <button data-page="deliveries"><span class="ico">⇧</span> Topshiriqlar tarixi</button>
+  <button data-page="contracts"><span class="ico">▤</span> Shartnomalar</button>
+  <button data-page="documents"><span class="ico">▧</span> Elektron hujjatlar</button>
+ </nav></div>
+ <div><div class="nav-label">TIZIM</div><nav class="nav">
+  <button data-page="settings"><span class="ico">⚙</span> Sozlamalar</button>
+ </nav></div>
+ <div class="sidebar-foot">AgroMonitor · Pilot versiya<br>Andijon viloyati<br><span style="opacity:.7">Ma’lumotlar ushbu qurilmada demo sifatida saqlanadi.</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb"><button class="mobile-menu" id="menuBtn">☰</button><b>AgroMonitor</b>　/　<span id="crumb">Boshqaruv paneli</span></div><div class="top-right"><span class="demo-pill">● DEMO REJIM</span><div class="avatar">F</div></div></header>
+ <div class="content">
+  <section id="page-dashboard">
+   <div class="pagehead"><div><div class="eyebrow">FERMER KABINETI</div><h1>Xush kelibsiz, fermer!</h1><p class="sub">Xo‘jaligingiz bo‘yicha topshirish holatini bir joyda kuzating.</p></div><button class="btn btn-primary" id="addBtn"><span>＋</span> Yangi topshiruv</button></div>
+   <div class="notice"><b>Demo ma’lumotlar</b>Quyidagi raqamlar va topshiruvlar sinov uchun yaratilgan. Ular davlat yoki qabul punktlari tizimlaridan olinmagan. Haqiqiy ma’lumotlar uchun rasmiy integratsiya va ruxsat talab qilinadi.</div>
+   <div class="stats">
+    <div class="stat"><div class="stat-top">Jami topshirildi <span class="stat-icon">🌾</span></div><strong id="totalQty">128,5 t</strong><small>Joriy mavsum bo‘yicha</small></div>
+    <div class="stat"><div class="stat-top">Paxta <span class="stat-icon">☁️</span></div><strong id="cottonQty">82,0 t</strong><small>Topshirilgan hajm</small></div>
+    <div class="stat"><div class="stat-top">Bugungi topshiruv <span class="stat-icon">📦</span></div><strong id="todayQty">6,5 t</strong><small>Joriy kun</small></div>
+    <div class="stat"><div class="stat-top">Kutilayotgan <span class="stat-icon">◷</span></div><strong id="pendingCount">2 ta</strong><small>Tasdiqlanishi kutilmoqda</small></div>
+   </div>
+   <div class="grid-main">
+    <div>
+     <div class="panel"><div class="panel-head"><h2>Topshirish dinamikasi</h2><span>Oxirgi 6 oy · tonna</span></div><div class="chart" id="chart"></div><div class="legend"><span><i class="dot"></i>Topshirilgan mahsulot</span><span>Demo ko‘rsatkich</span></div></div>
+     <div class="panel"><div class="panel-head"><h2>So‘nggi topshiruvlar</h2><button class="btn btn-light" data-goto="deliveries">Barchasi →</button></div><div class="activity" id="recentList"></div></div>
+    </div>
+    <div>
+     <div class="panel"><div class="panel-head"><h2>Tezkor amallar</h2><span> </span></div><div class="quick">
+      <button id="quickAdd"><span>➕</span><b>Topshiruv kiritish</b><small>Yangi hosil topshiruvi</small></button>
+      <button data-goto="contracts"><span>📑</span><b>Shartnomalar</b><small>Reja va qoldiq</small></button>
+      <button data-goto="documents"><span>🧾</span><b>Kvitansiyalar</b><small>Hujjatlar ro‘yxati</small></button>
+      <button id="exportBtn"><span>⬇️</span><b>Hisobot yuklash</b><small>CSV formatida</small></button>
+     </div></div>
+     <div class="panel"><div class="panel-head"><h2>Mahsulotlar kesimida</h2><span>Mavsumiy</span></div>
+      <div class="activity-row"><div><b>Paxta</b><small>Shartnoma rejasiga nisbatan</small></div><div class="qty">82,0 / 100 t<br><span class="status ok">82% bajarildi</span></div></div>
+      <div class="activity-row"><div><b>Bug‘doy</b><small>Shartnoma rejasiga nisbatan</small></div><div class="qty">46,5 / 60 t<br><span class="status wait">77,5% bajarildi</span></div></div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="page-deliveries" class="hidden">
+   <div class="pagehead"><div><div class="eyebrow">HISOB VA NAZORAT</div><h1>Topshiriqlar tarixi</h1><p class="sub">Kiritilgan hosil topshiruvlarini ko‘ring, qidiring va hujjatni chop eting.</p></div><button class="btn btn-primary" id="addBtn2"><span>＋</span> Yangi topshiruv</button></div>
+   <div class="notice"><b>Demo rejim</b>Bu ro‘yxat faqat sinov yozuvlari va siz ushbu brauzerda qo‘shgan ma’lumotlardan iborat.</div>
+   <div class="panel"><div class="toolbar"><input class="field" id="searchInput" placeholder="Qabul punkti yoki ID bo‘yicha qidirish"><select class="field" id="cropFilter"><option value="">Barcha mahsulotlar</option><option>Paxta</option><option>Bug‘doy</option></select><select class="field" id="statusFilter"><option value="">Barcha holatlar</option><option value="Tasdiqlandi">Tasdiqlandi</option><option value="Kutilmoqda">Kutilmoqda</option></select><button class="btn btn-light" id="clearFilters">Tozalash</button></div>
+    <div class="table-wrap"><table><thead><tr><th>TOPSHIRUV ID</th><th>SANA</th><th>MAHSULOT</th><th>QABUL PUNKTI</th><th>MIQDOR</th><th>HOLAT</th><th>HUJJAT</th></tr></thead><tbody id="deliveryRows"></tbody></table></div><div id="deliveryEmpty" class="empty hidden">Mos topshiruv topilmadi.</div>
+   </div>
+  </section>
+  <section id="page-contracts" class="hidden">
+   <div class="pagehead"><div><div class="eyebrow">REJA VA MAJBURIYATLAR</div><h1>Shartnomalar</h1><p class="sub">Mahsulot turi bo‘yicha reja, topshirilgan miqdor va qolgan hajm.</p></div></div>
+   <div class="notice"><b>Namunaviy shartnomalar</b>Shartnoma raqamlari va miqdorlar haqiqiy huquqiy hujjat emas, demo ma’lumotlardir.</div>
+   <div class="contract-grid">
+    <div class="contract"><div class="contract-top"><span class="status ok">Faol · Demo</span><span>☁️</span></div><h3>Paxta yetkazib berish</h3><p>Shartnoma: DEMO-P-2026-01</p><div class="progress"><i style="width:82%"></i></div><div class="contract-foot"><span>82,0 t topshirildi</span><b>18,0 t qoldi</b></div><div class="contract-foot" style="margin-top:8px"><span>Reja: 100 tonna</span><span>82%</span></div></div>
+    <div class="contract"><div class="contract-top"><span class="status ok">Faol · Demo</span><span>🌾</span></div><h3>Bug‘doy yetkazib berish</h3><p>Shartnoma: DEMO-B-2026-02</p><div class="progress"><i style="width:77.5%"></i></div><div class="contract-foot"><span>46,5 t topshirildi</span><b>13,5 t qoldi</b></div><div class="contract-foot" style="margin-top:8px"><span>Reja: 60 tonna</span><span>77,5%</span></div></div>
+   </div>
+  </section>
+  <section id="page-documents" class="hidden">
+   <div class="pagehead"><div><div class="eyebrow">RAQAMLI ARXIV</div><h1>Elektron hujjatlar</h1><p class="sub">Topshiruvlar bo‘yicha demo kvitansiyalar.</p></div></div>
+   <div class="notice"><b>Huquqiy kuchga ega emas</b>Ushbu prototip yaratadigan kvitansiyalar rasmiy elektron hujjat yoki tarozi taloni hisoblanmaydi.</div>
+   <div class="panel"><div class="panel-head"><h2>Kvitansiyalar</h2><span id="docCount"></span></div><div id="docsList"></div></div>
+  </section>
+  <section id="page-settings" class="hidden">
+   <div class="pagehead"><div><div class="eyebrow">PROFIL VA TIZIM</div><h1>Sozlamalar</h1><p class="sub">Demo profil va ilova holati.</p></div></div>
+   <div class="settings-grid">
+    <div class="panel"><h2>Fermer profili</h2><p>Ushbu ko‘rinish test uchun. Haqiqiy shaxs yoki xo‘jalik ma’lumotlari kiritilmagan.</p><div class="form-group"><label>F.I.Sh.</label><input class="field" value="Demo fermer" disabled></div><div class="form-group" style="margin-top:12px"><label>Hudud</label><input class="field" value="Andijon viloyati (pilot)" disabled></div></div>
+    <div class="panel"><h2>Ulanish holati</h2><p><span class="status wait">Backend ulanmagan</span></p><p>Hozirgi versiya ma’lumotlarni faqat ushbu qurilmaning brauzer xotirasida saqlaydi. Telegram bot, OneID, Agroportal va qabul punktlari bilan integratsiya hali ulanmagan.</p><button class="btn btn-light" id="resetDemo">Demo ma’lumotlarni tiklash</button></div>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="modal-back hidden" id="entryModal"><div class="modal"><div class="modal-head"><h2>Yangi hosil topshiruvi</h2><button class="xbtn" data-close="entryModal">×</button></div><form id="entryForm"><div class="form-grid">
+ <div class="form-group"><label>Mahsulot turi</label><select name="crop" required><option>Paxta</option><option>Bug‘doy</option></select></div>
+ <div class="form-group"><label>Miqdor (tonna)</label><input name="qty" type="number" min=".01" max="100000" step=".01" placeholder="Masalan, 4.5" required></div>
+ <div class="form-group"><label>Sana</label><input name="date" type="date" required></div>
+ <div class="form-group"><label>Qabul punkti</label><input name="point" maxlength="80" placeholder="Qabul punkti nomi" required></div>
+ <div class="form-group full"><label>Izoh (ixtiyoriy)</label><textarea name="note" rows="2" maxlength="180" placeholder="Qo‘shimcha ma’lumot"></textarea></div>
+ </div><div class="notice" style="margin:15px 0 0">Yozuv demo rejimda saqlanadi. Bu ma’lumot qabul punkti yoki davlat tizimiga yuborilmaydi.</div><div class="form-actions"><button type="button" class="btn btn-light" data-close="entryModal">Bekor qilish</button><button class="btn btn-primary" type="submit">Saqlash</button></div></form></div></div>
+<div class="modal-back hidden" id="receiptModal"><div class="modal"><div class="modal-head"><h2>Topshiruv kvitansiyasi</h2><button class="xbtn" data-close="receiptModal">×</button></div><div id="receiptBody"></div><div class="form-actions"><button class="btn btn-light" data-close="receiptModal">Yopish</button><button class="btn btn-primary" id="printReceipt">Chop etish</button></div></div></div>
+<script>
+(function(){
+const demo=[
+{id:"AM-DEMO-001",date:"2026-12-08",crop:"Paxta",point:"Andijon-1 qabul punkti",qty:6.5,status:"Tasdiqlandi",note:"Namuna yozuv"},
+{id:"AM-DEMO-002",date:"2026-12-06",crop:"Bug‘doy",point:"Asaka don qabul punkti",qty:12,status:"Kutilmoqda",note:"Namuna yozuv"},
+{id:"AM-DEMO-003",date:"2026-12-04",crop:"Paxta",point:"Shahrixon qabul punkti",qty:8.2,status:"Tasdiqlandi",note:"Namuna yozuv"},
+{id:"AM-DEMO-004",date:"2026-12-02",crop:"Bug‘doy",point:"Andijon-2 qabul punkti",qty:9.5,status:"Tasdiqlandi",note:"Namuna yozuv"},
+{id:"AM-DEMO-005",date:"2026-11-28",crop:"Paxta",point:"Asaka qabul punkti",qty:11.0,status:"Kutilmoqda",note:"Namuna yozuv"}
+];
+const STORE="agromonitor_demo_deliveries_v1";
+let records;
+try{records=JSON.parse(localStorage.getItem(STORE)||"null");if(!Array.isArray(records))records=demo.slice()}catch(e){records=demo.slice()}
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const fmt=n=>Number(n).toLocaleString("uz-UZ",{maximumFractionDigits:2});
+const dateFmt=d=>{if(!d)return "—";const p=d.split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d};
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(records))}catch(e){alert("Brauzer xotirasiga saqlab bo‘lmadi.")}};
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function statusClass(s){return s==="Tasdiqlandi"?"ok":"wait"}
+function renderStats(){
+ const total=records.reduce((a,r)=>a+Number(r.qty||0),0);
+ const cotton=records.filter(r=>r.crop==="Paxta").reduce((a,r)=>a+Number(r.qty||0),0);
+ const today=new Date().toISOString().slice(0,10);
+ const todayTotal=records.filter(r=>r.date===today).reduce((a,r)=>a+Number(r.qty||0),0);
+ $("#totalQty").textContent=fmt(total)+" t";$("#cottonQty").textContent=fmt(cotton)+" t";
+ $("#todayQty").textContent=fmt(todayTotal)+" t";$("#pendingCount").textContent=records.filter(r=>r.status==="Kutilmoqda").length+" ta";
+}
+function renderChart(){
+ const labels=["Iyul","Avg","Sen","Okt","Noy","Dek"],vals=[12,22,35,49,63,records.reduce((a,r)=>a+Number(r.qty||0),0)];
+ const max=Math.max(...vals,10);
+ $("#chart").innerHTML=labels.map((l,i)=>'<div class="bar-wrap"><div class="bar" style="height:'+Math.max(5,vals[i]/max*82)+'%"></div><span class="bar-label">'+l+'</span></div>').join("");
+}
+function renderRecent(){
+ $("#recentList").innerHTML=records.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(r=>'<div class="activity-row"><div><b>'+safe(r.crop)+' · '+safe(r.point)+'</b><small>'+dateFmt(r.date)+' · '+safe(r.id)+'</small></div><div class="qty">'+fmt(r.qty)+' t<br><span class="status '+statusClass(r.status)+'">'+safe(r.status)+'</span></div></div>').join("")||'<div class="empty">Hozircha topshiruvlar yo‘q.</div>';
+}
+function renderDeliveries(){
+ const q=$("#searchInput").value.toLowerCase(),crop=$("#cropFilter").value,st=$("#statusFilter").value;
+ const list=records.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(r=>(!crop||r.crop===crop)&&(!st||r.status===st)&&(!q||(r.point+" "+r.id).toLowerCase().includes(q)));
+ $("#deliveryRows").innerHTML=list.map(r=>'<tr><td><b>'+safe(r.id)+'</b></td><td>'+dateFmt(r.date)+'</td><td>'+safe(r.crop)+'</td><td>'+safe(r.point)+'</td><td><b>'+fmt(r.qty)+' t</b></td><td><span class="status '+statusClass(r.status)+'">'+safe(r.status)+'</span></td><td><button class="btn btn-light receipt-open" data-id="'+safe(r.id)+'">Ko‘rish</button></td></tr>').join("");
+ $("#deliveryEmpty").classList.toggle("hidden",list.length>0);
+}
+function renderDocs(){
+ const list=records.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ $("#docCount").textContent=list.length+" ta yozuv";
+ $("#docsList").innerHTML=list.map(r=>'<div class="doc"><div class="doc-icon">🧾</div><div><b>'+safe(r.id)+' · '+safe(r.crop)+'</b><small>'+dateFmt(r.date)+' · '+fmt(r.qty)+' t · Demo hujjat</small></div><button class="btn btn-light receipt-open" data-id="'+safe(r.id)+'">Ochish</button></div>').join("")||'<div class="empty">Hujjatlar mavjud emas.</div>';
+}
+function render(){renderStats();renderChart();renderRecent();renderDeliveries();renderDocs()}
+function goto(page){
+ $$(".content section").forEach(s=>s.classList.add("hidden"));$("#page-"+page).classList.remove("hidden");
+ $$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const names={dashboard:"Boshqaruv paneli",deliveries:"Topshiriqlar tarixi",contracts:"Shartnomalar",documents:"Elektron hujjatlar",settings:"Sozlamalar"};
+ $("#crumb").textContent=names[page]||"AgroMonitor";$("#sidebar").classList.remove("open");window.scrollTo(0,0);
+}
+function openReceipt(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ $("#receiptBody").innerHTML='<div class="receipt"><h3>AgroMonitor</h3><div class="muted">DEMO KVITANSIYA · RASMIY HUJJAT EMAS</div><div class="receipt-line"><span>Topshiruv ID</span><b>'+safe(r.id)+'</b></div><div class="receipt-line"><span>Sana</span><b>'+dateFmt(r.date)+'</b></div><div class="receipt-line"><span>Mahsulot</span><b>'+safe(r.crop)+'</b></div><div class="receipt-line"><span>Qabul punkti</span><b>'+safe(r.point)+'</b></div><div class="receipt-line"><span>Miqdor</span><b>'+fmt(r.qty)+' tonna</b></div><div class="receipt-line"><span>Holat</span><b>'+safe(r.status)+'</b></div><div class="receipt-foot">Ushbu kvitansiya AgroMonitor sinov prototipi tomonidan yaratildi. U tarozi taloni, rasmiy qabul hujjati yoki elektron raqamli imzo bilan tasdiqlangan hujjat emas.</div></div>';
+ $("#receiptModal").classList.remove("hidden");
+}
+function exportCSV(){
+ const rows=[["ID","Sana","Mahsulot","Qabul punkti","Miqdor (t)","Holat"],...records.map(r=>[r.id,r.date,r.crop,r.point,r.qty,r.status])];
+ const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="agromonitor-hisobot-demo.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+$$(".nav button").forEach(b=>b.addEventListener("click",()=>goto(b.dataset.page)));
+$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>goto(b.dataset.goto)));
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+$("#addBtn").addEventListener("click",()=>$("#entryModal").classList.remove("hidden"));
+$("#addBtn2").addEventListener("click",()=>$("#entryModal").classList.remove("hidden"));
+$("#quickAdd").addEventListener("click",()=>$("#entryModal").classList.remove("hidden"));
+$$("[data-close]").forEach(b=>b.addEventListener("click",()=>$("#"+b.dataset.close).classList.add("hidden")));
+["entryModal","receiptModal"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target.id===id)e.currentTarget.classList.add("hidden")}));
+$("#entryForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget),qty=Number(f.get("qty"));
+ if(!Number.isFinite(qty)||qty<=0){alert("Miqdorni to‘g‘ri kiriting.");return}
+ const date=String(f.get("date")),point=String(f.get("point")).trim();
+ if(!point||!date){alert("Majburiy maydonlarni to‘ldiring.");return}
+ records.push({id:"AM-LOCAL-"+Date.now().toString().slice(-7),date,crop:String(f.get("crop")),point,qty,status:"Kutilmoqda",note:String(f.get("note")||"")});
+ save();render();e.currentTarget.reset();$("#entryModal").classList.add("hidden");goto("deliveries");
+});
+$("#searchInput").addEventListener("input",renderDeliveries);$("#cropFilter").addEventListener("change",renderDeliveries);$("#statusFilter").addEventListener("change",renderDeliveries);
+$("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#cropFilter").value="";$("#statusFilter").value="";renderDeliveries()});
+document.addEventListener("click",e=>{const b=e.target.closest(".receipt-open");if(b)openReceipt(b.dataset.id)});
+$("#printReceipt").addEventListener("click",()=>window.print());
+$("#exportBtn").addEventListener("click",exportCSV);
+$("#resetDemo").addEventListener("click",()=>{if(confirm("Demo yozuvlarni boshlang‘ich holatga qaytarasizmi?")){records=demo.slice();save();render();alert("Demo ma’lumotlar tiklandi.")}});
+const dateInput=$('#entryForm [name="date"]');dateInput.value=new Date().toISOString().slice(0,10);
+render();
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
+})();
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body>
+</html>
