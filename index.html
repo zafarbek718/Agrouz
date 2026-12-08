@@ -83,7 +83,7 @@
   <section id="page-settings" class="hidden">
    <div class="pagehead"><div><div class="eyebrow">PROFIL VA TIZIM</div><h1>Sozlamalar</h1><p class="sub">Demo profil va ilova holati.</p></div></div>
    <div class="settings-grid">
-    <div class="panel"><h2>Fermer profili</h2><p>Ushbu ko‘rinish test uchun. Haqiqiy shaxs yoki xo‘jalik ma’lumotlari kiritilmagan.</p><div class="form-group"><label>F.I.Sh.</label><input class="field" value="Demo fermer" disabled></div><div class="form-group" style="margin-top:12px"><label>Hudud</label><input class="field" value="Andijon viloyati (pilot)" disabled></div></div>
+    <div class="panel"><h2>Fermer profili</h2><p>Ism va familiyangizni kiriting. Demo rejimda ma’lumotlar faqat shu qurilma brauzerida saqlanadi.</p><form id="profileForm"><div class="form-group"><label for="profileFirstName">Ism</label><input class="field" id="profileFirstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" placeholder="Ismingiz" required></div><div class="form-group" style="margin-top:12px"><label for="profileLastName">Familiya</label><input class="field" id="profileLastName" name="lastName" type="text" autocomplete="family-name" maxlength="60" placeholder="Familiyangiz" required></div><div class="form-group" style="margin-top:12px"><label for="profileRegion">Hudud</label><input class="field" id="profileRegion" value="Andijon viloyati (pilot)" disabled></div><div class="form-actions"><button class="btn btn-primary" type="submit">Profilni saqlash</button></div><p id="profileMessage" role="status" aria-live="polite"></p></form></div>
     <div class="panel"><h2>Ulanish holati</h2><p><span class="status wait">Backend tekshirilmoqda</span></p><p>API server holati tekshirilmoqda. Demo yozuvlar hozircha ushbu qurilma brauzer xotirasida saqlanadi; fermer akkaunti, ma’lumotlar bazasi va rasmiy tashqi integratsiyalar hali sozlanmoqda.</p><button class="btn btn-light" id="resetDemo">Demo ma’lumotlarni tiklash</button></div>
    </div>
   </section>
@@ -109,6 +109,9 @@ const demo=[
 {id:"AM-DEMO-005",date:"2026-11-28",crop:"Paxta",point:"Asaka qabul punkti",qty:11.0,status:"Kutilmoqda",note:"Namuna yozuv"}
 ];
 const STORE="agromonitor_demo_deliveries_v1";
+const PROFILE_STORE="agromonitor_demo_profile_v1";
+let profile={firstName:"",lastName:""};
+try{const savedProfile=JSON.parse(localStorage.getItem(PROFILE_STORE)||"null");if(savedProfile&&typeof savedProfile==="object")profile={firstName:String(savedProfile.firstName||""),lastName:String(savedProfile.lastName||"")}}catch(e){}
 let records;
 try{records=JSON.parse(localStorage.getItem(STORE)||"null");if(!Array.isArray(records))records=demo.slice()}catch(e){records=demo.slice()}
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -144,7 +147,15 @@ function renderDocs(){
  $("#docCount").textContent=list.length+" ta yozuv";
  $("#docsList").innerHTML=list.map(r=>'<div class="doc"><div class="doc-icon">🧾</div><div><b>'+safe(r.id)+' · '+safe(r.crop)+'</b><small>'+dateFmt(r.date)+' · '+fmt(r.qty)+' t · Demo hujjat</small></div><button class="btn btn-light receipt-open" data-id="'+safe(r.id)+'">Ochish</button></div>').join("")||'<div class="empty">Hujjatlar mavjud emas.</div>';
 }
-function render(){renderStats();renderChart();renderRecent();renderDeliveries();renderDocs()}
+function renderProfile(){
+ const first=$("#profileFirstName"),last=$("#profileLastName");
+ if(first)first.value=profile.firstName;
+ if(last)last.value=profile.lastName;
+ const full=[profile.firstName,profile.lastName].filter(Boolean).join(" ");
+ const avatar=$(".top-right .avatar");if(avatar)avatar.textContent=profile.firstName?profile.firstName.trim().charAt(0).toUpperCase():"F";
+ const greeting=$("#page-dashboard h1");if(greeting)greeting.textContent=full?"Xush kelibsiz, "+full+"!":"Xush kelibsiz, fermer!";
+}
+function render(){renderStats();renderChart();renderRecent();renderDeliveries();renderDocs();renderProfile()}
 function checkBackend(){
  const status=$("#page-settings .settings-grid .panel:nth-child(2) .status");
  const info=$("#page-settings .settings-grid .panel:nth-child(2) p:nth-of-type(2)");
@@ -196,6 +207,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".receipt-open");
 $("#printReceipt").addEventListener("click",()=>window.print());
 $("#exportBtn").addEventListener("click",exportCSV);
 $("#resetDemo").addEventListener("click",()=>{if(confirm("Demo yozuvlarni boshlang‘ich holatga qaytarasizmi?")){records=demo.slice();save();render();alert("Demo ma’lumotlar tiklandi.")}});
+$("#profileForm").addEventListener("submit",e=>{e.preventDefault();const first=$("#profileFirstName").value.trim(),last=$("#profileLastName").value.trim();if(!first||!last){$("#profileMessage").textContent="Ism va familiyani to‘liq kiriting.";return}profile={firstName:first,lastName:last};try{localStorage.setItem(PROFILE_STORE,JSON.stringify(profile));$("#profileMessage").textContent="Profil muvaffaqiyatli saqlandi.";renderProfile()}catch(err){$("#profileMessage").textContent="Saqlash amalga oshmadi. Brauzer xotirasini tekshiring."}});
 const dateInput=$('#entryForm [name="date"]');dateInput.value=new Date().toISOString().slice(0,10);
 render();
 checkBackend();
