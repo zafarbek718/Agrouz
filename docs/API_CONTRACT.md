@@ -1,48 +1,33 @@
-# AgroMonitor API contract — proposal
+# AgroMonitor API contract — current starter
 
-This is a planning contract, not a live API. Only `GET /health` is currently implemented in the starter server.
+The API starter includes a PostgreSQL connection pool, JWT verification middleware, farm-membership authorization, and read-only endpoints. Deployment configuration and a trusted authentication issuer are still required.
 
-## Planned endpoints
+## Implemented routes
 
-| Method | Path | Purpose | State |
+| Method | Path | Purpose | Conditions |
 |---|---|---|---|
-| GET | `/health` | Service health | Implemented |
-| POST | `/v1/auth/otp/request` | Request phone verification code | Not implemented; provider and legal basis required |
-| POST | `/v1/auth/otp/verify` | Verify code and issue session | Not implemented |
-| GET | `/v1/me` | Current user profile | Not implemented |
-| GET | `/v1/farms` | Farms the user is authorized to access | Not implemented |
-| GET | `/v1/farms/{farmId}/contracts` | Farm contracts | Not implemented |
-| GET | `/v1/farms/{farmId}/deliveries` | Delivery history | Not implemented |
-| POST | `/v1/farms/{farmId}/deliveries` | Add a clearly marked manual record during pilot | Not implemented |
-| GET | `/v1/receiving-points` | Approved receiving-point directory | Not implemented |
+| GET | `/health` | Service/database health | Public |
+| GET | `/v1/me` | Current user profile | Bearer JWT + database |
+| GET | `/v1/farms` | Farms assigned to current user | Bearer JWT + database |
+| GET | `/v1/farms/{farmId}/contracts` | Contracts for an authorized farm | Bearer JWT + membership |
+| GET | `/v1/farms/{farmId}/deliveries` | Paginated delivery history | Bearer JWT + membership |
 
-## Required behavior before production
+## Authentication contract
 
-- Authenticate every endpoint except health.
-- Verify farm membership on the server for every farm-scoped request; never trust a farm ID supplied by the browser alone.
-- Use pagination and bounded date filters for history endpoints.
-- Validate crop, units, quantities, timestamps, and identifiers on the server.
-- Separate manually entered records from records imported from an authorized source.
-- Store source name, source record ID, source update time, and import time for integrated records.
-- Keep a correction/audit trail; do not silently overwrite a verified delivery.
-- Return a stable error format without stack traces or secrets.
-- Apply rate limits, request size limits, logging controls, backups, and monitoring.
-- Do not issue official-document claims unless the relevant authority has approved the workflow and format.
+The API does not send OTPs or create accounts. A separate trusted identity/OTP service must issue an HS256 JWT with `sub` equal to an active `users.id` UUID, `iss` equal to `agromonitor-auth`, and a short expiry. The same secret must be held only by the trusted issuer and API secret manager. Use at least 32 random bytes. Never place it in frontend JavaScript or GitHub. Production should consider asymmetric signing and managed key rotation.
 
-## Example delivery response (synthetic shape only)
+## Environment
 
-```json
-{
-  "id": "00000000-0000-4000-8000-000000000001",
-  "crop": "cotton",
-  "deliveredKg": "1250.00",
-  "deliveredAt": "2026-12-08T10:00:00Z",
-  "status": "manual_demo",
-  "source": {
-    "name": "manual_demo",
-    "lastUpdatedAt": null
-  }
-}
-```
+Configure `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS`, `PORT`, and `NODE_ENV` in the hosting provider's secret manager. PostgreSQL TLS certificate verification is enabled when `NODE_ENV=production`.
 
-No real farmer, farm, contract, or delivery data is included in this example.
+## Data access controls
+
+- Farm membership is checked on every farm-scoped route.
+- SQL uses parameterized values.
+- User status must be active.
+- Delivery list is limited to 100 rows per request.
+- The current API is read-only; it cannot create or edit contracts/deliveries.
+
+## Not implemented
+
+OTP delivery, login/session issuance, OneID, database provisioning/migrations, write endpoints, document generation, external data ingestion, and integrations with Agroportal/state/receiving systems. These require agreements, credentials, infrastructure, privacy/legal review, and synthetic-data testing.
