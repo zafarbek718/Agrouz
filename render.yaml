@@ -1,9 +1,9 @@
 # AgroMonitor Render Blueprint.
-# Reuses the existing Frankfurt API and PostgreSQL resources.
+# Reuses the Blueprint-managed API service and references the existing test database.
 # DATABASE_URL is injected by Render over the private network; no credentials are committed.
 services:
   - type: web
-    name: agromonitor-api-fw8w
+    name: agromonitor-api
     runtime: node
     plan: free
     region: frankfurt
@@ -19,10 +19,3 @@ services:
         fromDatabase:
           name: agromonitor-db
           property: connectionString
-
-databases:
-  - name: agromonitor-db
-    plan: free
-    region: frankfurt
-    databaseName: agromonitor_db
-    user: agromonitor_db_user
