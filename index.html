@@ -84,7 +84,7 @@
    <div class="pagehead"><div><div class="eyebrow">PROFIL VA TIZIM</div><h1>Sozlamalar</h1><p class="sub">Demo profil va ilova holati.</p></div></div>
    <div class="settings-grid">
     <div class="panel"><h2>Fermer profili</h2><p>Ushbu ko‘rinish test uchun. Haqiqiy shaxs yoki xo‘jalik ma’lumotlari kiritilmagan.</p><div class="form-group"><label>F.I.Sh.</label><input class="field" value="Demo fermer" disabled></div><div class="form-group" style="margin-top:12px"><label>Hudud</label><input class="field" value="Andijon viloyati (pilot)" disabled></div></div>
-    <div class="panel"><h2>Ulanish holati</h2><p><span class="status wait">Backend ulanmagan</span></p><p>Hozirgi versiya ma’lumotlarni faqat ushbu qurilmaning brauzer xotirasida saqlaydi. Telegram bot, OneID, Agroportal va qabul punktlari bilan integratsiya hali ulanmagan.</p><button class="btn btn-light" id="resetDemo">Demo ma’lumotlarni tiklash</button></div>
+    <div class="panel"><h2>Ulanish holati</h2><p><span class="status wait">Backend tekshirilmoqda</span></p><p>API server holati tekshirilmoqda. Demo yozuvlar hozircha ushbu qurilma brauzer xotirasida saqlanadi; fermer akkaunti, ma’lumotlar bazasi va rasmiy tashqi integratsiyalar hali sozlanmoqda.</p><button class="btn btn-light" id="resetDemo">Demo ma’lumotlarni tiklash</button></div>
    </div>
   </section>
  </div>
@@ -98,6 +98,7 @@
  <div class="form-group full"><label>Izoh (ixtiyoriy)</label><textarea name="note" rows="2" maxlength="180" placeholder="Qo‘shimcha ma’lumot"></textarea></div>
  </div><div class="notice" style="margin:15px 0 0">Yozuv demo rejimda saqlanadi. Bu ma’lumot qabul punkti yoki davlat tizimiga yuborilmaydi.</div><div class="form-actions"><button type="button" class="btn btn-light" data-close="entryModal">Bekor qilish</button><button class="btn btn-primary" type="submit">Saqlash</button></div></form></div></div>
 <div class="modal-back hidden" id="receiptModal"><div class="modal"><div class="modal-head"><h2>Topshiruv kvitansiyasi</h2><button class="xbtn" data-close="receiptModal">×</button></div><div id="receiptBody"></div><div class="form-actions"><button class="btn btn-light" data-close="receiptModal">Yopish</button><button class="btn btn-primary" id="printReceipt">Chop etish</button></div></div></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 (function(){
 const demo=[
@@ -144,6 +145,18 @@ function renderDocs(){
  $("#docsList").innerHTML=list.map(r=>'<div class="doc"><div class="doc-icon">🧾</div><div><b>'+safe(r.id)+' · '+safe(r.crop)+'</b><small>'+dateFmt(r.date)+' · '+fmt(r.qty)+' t · Demo hujjat</small></div><button class="btn btn-light receipt-open" data-id="'+safe(r.id)+'">Ochish</button></div>').join("")||'<div class="empty">Hujjatlar mavjud emas.</div>';
 }
 function render(){renderStats();renderChart();renderRecent();renderDeliveries();renderDocs()}
+function checkBackend(){
+ const status=$("#page-settings .settings-grid .panel:nth-child(2) .status");
+ const info=$("#page-settings .settings-grid .panel:nth-child(2) p:nth-of-type(2)");
+ fetch("https://agromonitor-api-fw8w.onrender.com/health",{headers:{Accept:"application/json"}})
+  .then(async response=>{const data=await response.json();if(!response.ok)throw new Error("API unavailable");return data})
+  .then(data=>{
+   if(data.database==="connected"){status.className="status ok";status.textContent="API va baza ulangan"}
+   else{status.className="status wait";status.textContent="API ishlayapti · baza ulanmagan"}
+   info.textContent="Server: "+data.status+"; ma’lumotlar bazasi: "+data.database+"; autentifikatsiya: "+data.authentication+"; rasmiy integratsiyalar: "+data.integrations+". Hozircha demo yozuvlar qurilmada saqlanadi.";
+  })
+  .catch(()=>{status.className="status wait";status.textContent="Backend bilan aloqa yo‘q";info.textContent="API serveriga ulanish tekshiruvi muvaffaqiyatsiz. Demo yozuvlar qurilma brauzerida saqlanadi."});
+}
 function goto(page){
  $$(".content section").forEach(s=>s.classList.add("hidden"));$("#page-"+page).classList.remove("hidden");
  $$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
@@ -185,9 +198,9 @@ $("#exportBtn").addEventListener("click",exportCSV);
 $("#resetDemo").addEventListener("click",()=>{if(confirm("Demo yozuvlarni boshlang‘ich holatga qaytarasizmi?")){records=demo.slice();save();render();alert("Demo ma’lumotlar tiklandi.")}});
 const dateInput=$('#entryForm [name="date"]');dateInput.value=new Date().toISOString().slice(0,10);
 render();
+checkBackend();
 if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
 })();
 </script>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </body>
 </html>
