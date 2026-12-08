@@ -5,6 +5,7 @@ services:
     name: agromonitor-api
     runtime: node
     plan: free
+    region: frankfurt
     branch: agromonitor-redesign
     rootDir: backend
     buildCommand: npm install
