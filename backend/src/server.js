@@ -169,7 +169,7 @@ app.use((error, _req, res, _next) => {
   return res.status(500).json({ error: "Internal server error" });
 });
 
-const server = app.listen(port, () => {
+const server = app.listen(port, "0.0.0.0", () => {
   console.log(`AgroMonitor API listening on port ${port}`);
 });
 async function shutdown() {
