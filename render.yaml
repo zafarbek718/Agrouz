@@ -1,6 +1,5 @@
 # Render Blueprint for the AgroMonitor API pilot.
-# Deploys only the API from backend/ on the development branch.
-# Secrets are intentionally not stored in this file.
+# Deploys the API only; no database or identity provider is provisioned.
 services:
   - type: web
     name: agromonitor-api
@@ -14,9 +13,3 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: CORS_ORIGINS
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-      - key: DATABASE_URL
-        sync: false
